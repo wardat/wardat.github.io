@@ -86,7 +86,7 @@ author:
   employer         : "Oakland University"
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : "https://scholar.google.com/citations?user=04sYwigAAAAJ&hl=en"
-  email            : "wardat@oakland.edu"
+  email            : 
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              : "https://oakland.edu/secs/directory/wardat/"
   bitbucket        :

@@ -12,11 +12,9 @@ author_profile: true
 
 ## Program Committees
 
-* ISSRE 2027, Research Track
 * LLMTrust 2026 Workshop
 * REU Symposium 2025
 * SEKE 2025
-* EASE 2025, Learnings/Reflections Track
 * FSE 2024
 * FSE 2024, Demonstrations Track
 * DeepTest 2024 Workshop

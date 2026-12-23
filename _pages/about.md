@@ -20,7 +20,11 @@ My work has been published in software engineering venues including ICSE, ISSTA,
 
 I received my Ph.D. in Computer Science from Iowa State University in 2023, supervised by Professor Hridesh Rajan, and my M.Sc. and B.Sc. from Jordan University of Science and Technology. I was also an applied scientist intern with the Data & AI research team at Microsoft.
 
-**Contact:** [wardat@oakland.edu](mailto:wardat@oakland.edu)
+<div class="lab-card">
+  <h2 class="lab-card__title">Laboratory for Software Innovation</h2>
+  <p>I lead this research lab at Oakland University, where faculty and students work together on software engineering, AI, cybersecurity and data science.</p>
+  <a class="lab-card__link" href="https://laboratory-software-innovation.github.io/">Visit the lab website <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 Research Interests
 ======
