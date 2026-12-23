@@ -6,6 +6,8 @@ description: "Professional and university service of Mohammad Wardat: editorial 
 author_profile: true
 ---
 
+<div class="ledger" markdown="1">
+
 ## Editorial
 
 * Associate Editor, Cluster Computing (since Oct. 2024)
@@ -49,3 +51,5 @@ author_profile: true
 
 * SPLASH 2021 (Chicago, IL)
 * SPLASH 2020 (virtual)
+
+</div>

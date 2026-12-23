@@ -10,6 +10,8 @@ Personal academic site of Mohammad Wardat, built with Jekyll and the AcademicPag
 | Home page | `_pages/about.md` |
 | Courses | `_pages/teaching.md` |
 | Services | `_pages/services.md` |
+| Colors, light and dark | `_sass/_theme.scss`, at the top |
+| Handwritten recruiting note | `_pages/about.md`, in the lab card |
 | Top menu | `_data/navigation.yml` |
 
 ## Add a publication

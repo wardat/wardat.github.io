@@ -1,0 +1,43 @@
+{% assign published = site.publications | sort: "date" | reverse %}
+{% assign groups = published | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% assign newest = groups.first.name | plus: 0 %}{% assign oldest = groups.last.name | plus: 0 %}
+<figure class="pub-chart">
+<figcaption>{{ published.size }} papers by year. Select a year to jump to it.</figcaption>
+<div class="pub-chart__plot">
+{% for y in (oldest..newest) %}{% assign ys = y | append: "" %}{% assign g = groups | where: "name", ys | first %}{% assign short = ys | slice: 2, 2 %}
+{% if g %}<a class="pub-chart__col" href="#y{{ y }}" aria-label="{{ y }}: {{ g.items.size }} {% if g.items.size == 1 %}paper{% else %}papers{% endif %}"><span class="pub-chart__n">{{ g.items.size }}</span><span class="pub-chart__bar" style="--n:{{ g.items.size }}"></span><span class="pub-chart__y"><span class="pub-chart__c">20</span>{{ short }}</span></a>
+{% else %}<span class="pub-chart__col" aria-hidden="true"><span class="pub-chart__y"><span class="pub-chart__c">20</span>{{ short }}</span></span>{% endif %}
+{% endfor %}</div>
+</figure>
+<div class="pub-filter" hidden>
+<label for="pub-q">Filter papers</label>
+<input id="pub-q" type="search" autocomplete="off" placeholder="Title, author or venue">
+<span id="pub-count" aria-live="polite"></span>
+</div>
+{% for g in groups %}<section class="ledger pub-group">
+<h2><span class="jump" id="y{{ g.name }}"></span>{{ g.name }}</h2>
+<ul class="pub-list">
+{% for p in g.items %}<li><a class="pub-list__title" href="{{ p.url }}">{{ p.title }}</a><span class="pub-list__authors">{{ p.authors | join: ", " | replace: "Mohammad Wardat", "<strong>Mohammad Wardat</strong>" }}</span><i>{{ p.venue }}</i></li>
+{% endfor %}</ul>
+</section>{% endfor %}
+<script>
+(function () {
+  var q = document.getElementById("pub-q"), out = document.getElementById("pub-count");
+  document.querySelector(".pub-filter").hidden = false;
+  var plain = function (t) { return t.toLowerCase().replace(/\s+/g, " ").trim(); };
+  q.addEventListener("input", function () {
+    var words = plain(q.value).split(" "), shown = 0;
+    document.querySelectorAll(".pub-group").forEach(function (g) {
+      var any = false;
+      g.querySelectorAll("li").forEach(function (li) {
+        var t = plain(li.textContent);
+        var ok = words.every(function (w) { return t.indexOf(w) > -1; });
+        li.hidden = !ok;
+        if (ok) { any = true; shown++; }
+      });
+      g.hidden = !any;
+    });
+    out.textContent = !q.value.trim() ? "" : shown ? shown + (shown === 1 ? " paper" : " papers") : "No papers match. Try a shorter word.";
+  });
+})();
+</script>

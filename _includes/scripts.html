@@ -17,5 +17,31 @@
   })();
 </script>
 
+<script>
+  (function () {
+    var root = document.documentElement, b = document.querySelector(".theme-switch");
+    function show() { b.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark")); }
+    b.addEventListener("click", function () {
+      var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", t);
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show();
+    });
+    show();
+  })();
+</script>
+
+<script>
+  /* Start the handwriting when it scrolls into view. */
+  (function () {
+    var n = document.querySelector(".handnote");
+    if (!n) { return; }
+    if (!("IntersectionObserver" in window)) { n.classList.add("is-writing"); return; }
+    new IntersectionObserver(function (seen, o) {
+      if (seen[0].isIntersecting) { n.classList.add("is-writing"); o.disconnect(); }
+    }, { threshold: 0.4 }).observe(n);
+  })();
+</script>
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}
