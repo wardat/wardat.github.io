@@ -1,14 +1,6 @@
 {% assign published = site.publications | sort: "date" | reverse %}
 {% assign groups = published | group_by_exp: "p", "p.date | date: '%Y'" %}
 {% assign newest = groups.first.name | plus: 0 %}{% assign oldest = groups.last.name | plus: 0 %}
-<figure class="pub-chart">
-<figcaption>{{ published.size }} papers by year. Select a year to jump to it.</figcaption>
-<div class="pub-chart__plot">
-{% for y in (oldest..newest) %}{% assign ys = y | append: "" %}{% assign g = groups | where: "name", ys | first %}{% assign short = ys | slice: 2, 2 %}
-{% if g %}<a class="pub-chart__col" href="#y{{ y }}" aria-label="{{ y }}: {{ g.items.size }} {% if g.items.size == 1 %}paper{% else %}papers{% endif %}"><span class="pub-chart__n">{{ g.items.size }}</span><span class="pub-chart__bar" style="--n:{{ g.items.size }}"></span><span class="pub-chart__y"><span class="pub-chart__c">20</span>{{ short }}</span></a>
-{% else %}<span class="pub-chart__col" aria-hidden="true"><span class="pub-chart__y"><span class="pub-chart__c">20</span>{{ short }}</span></span>{% endif %}
-{% endfor %}</div>
-</figure>
 <div class="pub-filter" hidden>
 <label for="pub-q">Filter papers</label>
 <input id="pub-q" type="search" autocomplete="off" placeholder="Title, author or venue">

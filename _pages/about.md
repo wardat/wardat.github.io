@@ -14,10 +14,6 @@ redirect_from:
   - "/talks/DeepDiagnosis-Talk"
   - "/talks/DeepLocalize-Talk"
 ---
-{::nomarkdown}
-{% include fault-figure.html %}
-{:/nomarkdown}
-
 I am an Assistant Professor in the Department of Computer Science and Engineering at Oakland University. My research lies at the intersection of software engineering, artificial intelligence and data science, with a focus on trustworthy deep learning and large language model (LLM) systems. I investigate the characteristics and root causes of bugs in this software, and develop program analysis and machine learning techniques that locate faults and recommend repairs.
 
 <div class="lab-card">

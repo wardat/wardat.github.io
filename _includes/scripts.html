@@ -32,13 +32,33 @@
 </script>
 
 <script>
-  /* Start the handwriting when it scrolls into view. */
+  /* Handwriting: write the note, keep it readable, then write it again while it is on screen. */
   (function () {
+    var PAUSE = 7000; /* time the finished note stays still, in milliseconds */
     var n = document.querySelector(".handnote");
     if (!n) { return; }
-    if (!("IntersectionObserver" in window)) { n.classList.add("is-writing"); return; }
-    new IntersectionObserver(function (seen, o) {
-      if (seen[0].isIntersecting) { n.classList.add("is-writing"); o.disconnect(); }
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { n.classList.add("is-writing"); return; }
+    var visible = false, hover = false, started = false, timer;
+    var writeTime = n.children.length * 300 + 700;
+    n.style.transition = "opacity 0.5s";
+    function next(ms) { clearTimeout(timer); timer = setTimeout(rewrite, ms); }
+    function write() {
+      n.classList.remove("is-writing");
+      void n.offsetWidth;
+      n.style.opacity = 1;
+      n.classList.add("is-writing");
+      next(writeTime + PAUSE);
+    }
+    function rewrite() {
+      if (!visible || hover || document.hidden) { next(1000); return; }
+      n.style.opacity = 0;
+      timer = setTimeout(write, 550);
+    }
+    n.addEventListener("mouseenter", function () { hover = true; });
+    n.addEventListener("mouseleave", function () { hover = false; });
+    new IntersectionObserver(function (seen) {
+      visible = seen[seen.length - 1].isIntersecting;
+      if (visible && !started) { started = true; write(); }
     }, { threshold: 0.4 }).observe(n);
   })();
 </script>
