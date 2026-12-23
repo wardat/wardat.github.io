@@ -1,0 +1,5 @@
+{% assign lp = include.pub %}{% if lp.paperurl or lp.doi or lp.arxiv %}<p class="pub__links">
+  {% if lp.paperurl %}<a href="{{ lp.paperurl }}" aria-label="PDF of {{ lp.title | escape }}">PDF</a>{% endif %}
+  {% if lp.doi %}<a href="https://doi.org/{{ lp.doi }}" aria-label="DOI page of {{ lp.title | escape }}">DOI</a>{% endif %}
+  {% if lp.arxiv %}<a href="{{ lp.arxiv }}" aria-label="arXiv page of {{ lp.title | escape }}">arXiv</a>{% endif %}
+</p>{% endif %}

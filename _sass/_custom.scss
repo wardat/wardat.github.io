@@ -1,0 +1,30 @@
+/* Site additions */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5em 1em;
+  background: #fff;
+  &:focus { left: 0; }
+}
+.author__avatar img { aspect-ratio: 1; object-fit: cover; }
+.author__urls li { color: $text-color; }
+.pub { margin-bottom: 1.75em; }
+.pub p { margin: 0 0 0.25em; }
+.pub .archive__item-title { margin: 0 0 0.25em; font-size: 1.1em; line-height: 1.35; border: 0; }
+.pub__venue { color: $dark-gray; }
+.pub__year { margin: 1.5em 0 0.75em; padding-bottom: 0.25em; border-bottom: 1px solid $border-color; }
+.pub__links a {
+  display: inline-block;
+  margin: 0.25em 0.4em 0.25em 0;
+  padding: 0.15em 0.7em;
+  border: 1px solid $link-color;
+  border-radius: $border-radius;
+  font-size: 0.875em;
+  text-decoration: none;
+  &:hover, &:focus { background: $link-color; color: #fff; }
+}
+.archive li, .page__content li, .archive p, .page p { overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 3px solid $link-color; outline-offset: 2px; }
+.pub-list li { margin-bottom: 0.75em; }

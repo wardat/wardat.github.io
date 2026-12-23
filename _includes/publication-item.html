@@ -1,0 +1,7 @@
+{% assign pub = include.pub %}
+<div class="list__item pub">
+  <h3 class="archive__item-title"><a href="{{ pub.url }}">{{ pub.title }}</a></h3>
+  <p class="pub__authors">{{ pub.authors | join: ", " | replace: "Mohammad Wardat", "<strong>Mohammad Wardat</strong>" }}</p>
+  <p class="pub__venue">{% if pub.status == "under-review" %}Under review{% else %}<i>{{ pub.venue }}</i>, {{ pub.date | date: "%Y" }}{% endif %}</p>
+  {% include publication-links.html pub=pub %}
+</div>

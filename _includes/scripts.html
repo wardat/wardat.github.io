@@ -1,4 +1,21 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
+<script>
+  /* The theme restores one menu link per resize. Repeat it so the whole menu comes back. */
+  (function () {
+    var timer, busy = false;
+    function settle() {
+      busy = true;
+      for (var i = 0; i < 6; i++) { $(window).triggerHandler("resize"); }
+      busy = false;
+    }
+    window.addEventListener("load", settle);
+    $(window).on("resize", function () {
+      if (busy) { return; }
+      clearTimeout(timer);
+      timer = setTimeout(settle, 100);
+    });
+  })();
+</script>
 
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

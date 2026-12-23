@@ -1,15 +1,16 @@
 ---
-title: "An Empirical Study on Bugs in Data Analytics Programs"
+title: 'Characterizing Bugs in Python and R Data Analytics Programs'
 collection: publications
 permalink: /publication/Data-Analytics
-excerpt: 'This paper is under review.'
-date: 2022-09-02
-venue: 'arXiv'
-paperurl: ''
-citation: 'Shibbir Ahmed, Mohammad Wardat, Hamid Bagheri, Breno Dantas Cruz, and Hridesh Rajan, An Empirical Study on Bugs in Data Analytics Programs. (Under Review).'
+authors:
+  - "Shibbir Ahmed"
+  - "Mohammad Wardat"
+  - "Hamid Bagheri"
+  - "Breno Dantas Cruz"
+  - "Hridesh Rajan"
+date: 2023-06-14
+venue: 'arXiv preprint'
+arxiv: "https://arxiv.org/abs/2306.08632"
+citation: 'Shibbir Ahmed, Mohammad Wardat, Hamid Bagheri, Breno Dantas Cruz, and Hridesh Rajan. "Characterizing Bugs in Python and R Data Analytics Programs." arXiv preprint arXiv:2306.08632 (2023).'
 ---
-This paper is under review.
 
-<!-- [Download paper here]() -->
-
-<i>No. 11</i>
